@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library - CRUD API</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        form { margin-bottom: 20px; }
+        input[type="text"], input[type="number"] { padding: 5px; margin: 5px; }
+        button { padding: 6px 12px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Library - Book Management</h1>
+
+    <!-- Add Book Form -->
+    <h2>Add a New Book</h2>
+    <form action="/add" method="post">
+        <input type="text" name="title" placeholder="Title" required>
+        <input type="text" name="author" placeholder="Author" required>
+        <input type="number" name="year" placeholder="Year" required>
+        <input type="text" name="genre" placeholder="Genre" required>
+        <button type="submit">Add Book</button>
+    </form>
+
+    <!-- Book List -->
+    <h2>Books List</h2>
+    <table>
+        <tr>
+            <th>Title</th><th>Author</th><th>Year</th><th>Genre</th><th>Actions</th>
+        </tr>
+        {% for book in books %}
+        <tr>
+            <form action="/edit/{{ loop.index0 }}" method="post">
+                <td><input type="text" name="title" value="{{ book.title }}"></td>
+                <td><input type="text" name="author" value="{{ book.author }}"></td>
+                <td><input type="number" name="year" value="{{ book.year }}"></td>
+                <td><input type="text" name="genre" value="{{ book.genre }}"></td>
+                <td>
+                    <button type="submit">Update</button>
+                    <a href="/delete/{{ loop.index0 }}"><button type="button">Delete</button></a>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
